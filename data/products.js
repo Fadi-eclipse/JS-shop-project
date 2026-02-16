@@ -656,5 +656,13 @@ const products = [
       "apparel",
       "mens"
     ]
-  }
+  }, {
+  image:'images/products/kunai.jpg',
+  name: 'Kunai',
+  rating: {
+    stars: 4.0,
+    count: 67
+  },
+  priceCents: 1600
+}
 ];
