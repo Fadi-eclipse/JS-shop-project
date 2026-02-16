@@ -657,6 +657,7 @@ const products = [
       "mens"
     ]
   }, {
+    id: "bc2847e9-5323-403f-b7cf-57fde044a999",
   image:'images/products/kunai.jpg',
   name: 'Kunai',
   rating: {
