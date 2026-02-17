@@ -665,5 +665,23 @@ const products = [
     count: 67
   },
   priceCents: 1600
+} , {
+    id: "bc2847e9-5323-403f-b7cf-57fde044a997",
+  image:'images/products/slave.jpg',
+  name: 'big free slave',
+  rating: {
+    stars: 5.0,
+    count: 120
+  },
+  priceCents: 0
+} , {
+    id: "bc2847e9-5323-403f-b7cf-57fde044a997",
+  image:'images/products/white.jpg',
+  name: 'white free slave',
+  rating: {
+    stars: 2.0,
+    count: 2
+  },
+  priceCents: 0
 }
 ];
