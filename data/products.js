@@ -668,14 +668,14 @@ const products = [
 } , {
     id: "bc2847e9-5323-403f-b7cf-57fde044a997",
   image:'images/products/slave.jpg',
-  name: 'big free slave',
+  name: 'Giga Nigga ',
   rating: {
     stars: 5.0,
     count: 120
   },
   priceCents: 0
 } , {
-    id: "bc2847e9-5323-403f-b7cf-57fde044a997",
+    id: "bc2847e9-5323-403f-b7cf-57fdekoer",
   image:'images/products/white.jpg',
   name: 'white free slave',
   rating: {

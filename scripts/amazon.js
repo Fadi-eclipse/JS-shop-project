@@ -1,4 +1,13 @@
+import {cart} from '../data/cart.js';
+
+
+
+
+
+
 let productsHTML = '';
+let timeoutid ;
+
 
 
 products.forEach((product) => {
@@ -42,7 +51,7 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-${product.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
@@ -62,7 +71,12 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
-       const productId = button.dataset.productId;
+
+    
+     clearTimeout(timeoutid);
+
+
+       const { productId } = button.dataset;
        let matchingItem;
 
        cart.forEach((item) => {
@@ -76,9 +90,10 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
        if (matchingItem) {
         matchingItem.quantity += Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
        } else {
+        let quantity =   Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
         cart.push({
-        productId: productId,
-        quantity : 1
+        productId,
+        quantity
        });
     }
 
@@ -93,6 +108,14 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
 
 
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+    document.querySelector(`.js-added-${productId}`).classList.add('opacity-added');
+
+           
+
+    timeoutid = setTimeout(() =>{
+      document.querySelector(`.js-added-${productId}`).classList.remove('opacity-added');
+    }, 2000);
 
 
 
