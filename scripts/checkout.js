@@ -1,4 +1,4 @@
-import {cart, removeFromCart} from '../data/cart.js';
+import {cart, removeFromCart, updateQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 
@@ -7,7 +7,7 @@ let cartSummaryHTML = '';
 
 cart.forEach((cartItem) => {
 
-  const productId = cartItem.productId;
+  const { productId } = cartItem;
   let matchingProduct;
 
 
@@ -38,12 +38,15 @@ cart.forEach((cartItem) => {
                   $${formatCurrency(matchingProduct.priceCents)}
                 </div>
                 <div class="product-quantity">
-                  <span>
+                  <span class="js-ql">
                     Quantity: <span class="quantity-label">${cartItem.quantity}</span>
                   </span>
-                  <span class="update-quantity-link link-primary">
+                  <span class="update-quantity-link link-primary js-update-link"  data-product-id="${matchingProduct.id}">
                     Update
                   </span>
+                  <input class="quantity-input">
+                  <span class="save-quantity-link link-primary"  data-product-id="${matchingProduct.id}">Save</span>
+
                   <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
                     Delete
                   </span>
@@ -103,12 +106,87 @@ document.querySelector('.js-order-summary').innerHTML  = cartSummaryHTML;
 
 document.querySelectorAll('.js-delete-link').forEach((link) => {
   link.addEventListener('click', () => {
-           const productId =  link.dataset.productId;
+           const { productId } =  link.dataset;
            removeFromCart(productId);
 
           const container = document.querySelector(`.js-cart-item-container-${productId}`);
 
           container.remove();
+          updateCartQuantity();
 
-  })
-})
+  });
+});
+
+document.querySelectorAll('.js-update-link').forEach((link) => {
+  link.addEventListener('click', () => {
+           const { productId } =  link.dataset;
+
+        document.querySelector(`.js-cart-item-container-${productId}`).classList.add('is-editing-quantity');
+
+  });
+});
+
+document.querySelectorAll('.save-quantity-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    const { productId } = link.dataset;
+
+    const container = document.querySelector(`.js-cart-item-container-${productId}`);
+
+    container.classList.remove('is-editing-quantity');
+
+    const input = container.querySelector('.quantity-input');
+    const inputValue = Number(input.value);
+
+    const updatedQuantity = updateQuantity(productId, inputValue);
+
+    updateCartQuantity();
+
+    container.querySelector('.js-ql').innerHTML = 
+      `Quantity: <span class="quantity-label">${updatedQuantity}</span>`; 
+  });
+});
+
+
+document.querySelectorAll('.quantity-input').forEach((input) => {
+  input.addEventListener('keydown', handleCostKeyDown);
+});
+
+
+
+
+
+function updateCartQuantity(){
+      let cartQuantity = 0;
+
+    cart.forEach((cartItem) => {
+        cartQuantity += cartItem.quantity;
+    });
+
+    document.querySelector('.js-checkout').innerHTML = `Checkout (<a class="return-to-home-link"
+            href="amazon.html">${cartQuantity} items</a>)`;
+
+};
+
+
+
+function handleCostKeyDown(event) {
+  if (event.key === 'Enter') {
+    const container = event.target.closest('.cart-item-container');
+    const { productId } = container.querySelector('.save-quantity-link').dataset;
+
+    container.classList.remove('is-editing-quantity');
+
+    const input = container.querySelector('.quantity-input');
+    const inputValue = Number(input.value);
+
+    const updatedQuantity = updateQuantity(productId, inputValue);
+
+    updateCartQuantity();
+
+    container.querySelector('.js-ql').innerHTML =
+      `Quantity: <span class="quantity-label">${updatedQuantity}</span>`;
+  }
+}
+
+
+     updateCartQuantity();
