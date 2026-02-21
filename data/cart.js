@@ -1,10 +1,17 @@
- export  let cart = JSON.parse(localStorage.getItem('cart')) || [{
-    productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    quantity: 2
- }, {
-   productId: "bc2847e9-5323-403f-b7cf-57fde044a997",
-   quantity: 1
- }];
+ export  let cart = JSON.parse(localStorage.getItem('cart'));
+
+
+ if (!cart) {
+  cart = [{
+    productId: "bc2847e9-5323-403f-b7cf-57fde044a999",
+    quantity: 2,
+    deliveryOptionsId: '1'
+  }, {
+    productId: "bc2847e9-5323-403f-b7cf-57fde044a955",
+    quantity: 3,
+    deliveryOptionsId: '2'
+  }];
+ }
 
 
  function saveToStore() {
@@ -33,7 +40,8 @@
         let quantity =   Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
         cart.push({
         productId,
-        quantity
+        quantity,
+        deliveryOptionsId: '1'
        });
     }
     saveToStore();
