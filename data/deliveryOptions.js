@@ -12,3 +12,18 @@ export const deliveryOptions = [{
   deliveryDays: 1,
   priceCents: 999
 }];
+
+
+export function getDeliveryOption(deliveryOptionsId) {
+
+  let selectedDeliveryOption;
+  
+      deliveryOptions.forEach((option) => {
+        if (option.id === deliveryOptionsId) {
+          selectedDeliveryOption = option;
+
+        }
+      });
+
+      return selectedDeliveryOption || deliveryOptions[0];
+}
