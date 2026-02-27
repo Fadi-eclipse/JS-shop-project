@@ -2,13 +2,8 @@ import {cart, removeFromCart, updateQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; 
-import { deliveryOptions } from '../data/deliveryOptions.js'
+import {deliveryOptions} from '../data/deliveryOptions.js'
 
-
-const today = dayjs();
-const deliveryDate = today.add(7, 'days');
-
-console.log(deliveryDate.format('dddd, MMMM, D'));
 
 
 let cartSummaryHTML = '';
@@ -29,7 +24,7 @@ cart.forEach((cartItem) => {
 
   const deliveryOptionsId = cartItem.deliveryOptionsId;
 
-let selectedDeliveryOption;
+  let selectedDeliveryOption;
 
   deliveryOptions.forEach((option) => {
     if (option.id === deliveryOptionsId) {
@@ -38,7 +33,7 @@ let selectedDeliveryOption;
     }
   });
       const today = dayjs();
-const deliveryDate = today.add(selectedDeliveryOption.deliveryDays, 'days');
+      const deliveryDate = today.add(selectedDeliveryOption.deliveryDays, 'days');
       const dateString = deliveryDate.format('dddd, MMMM D');
 
 
@@ -133,9 +128,9 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
   });
 });
 
-document.querySelectorAll('.js-update-link').forEach((link) => {
+  document.querySelectorAll('.js-update-link').forEach((link) => {
   link.addEventListener('click', () => {
-           const { productId } =  link.dataset;
+        const { productId } =  link.dataset;
 
         document.querySelector(`.js-cart-item-container-${productId}`).classList.add('is-editing-quantity');
 

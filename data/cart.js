@@ -90,7 +90,7 @@ export function updateQuantity(productId, newQuantity) {
 
 
        if (matchingItem) {
-        if ((newQuantity >= 0) && (newQuantity < 1000)) {
+        if ((newQuantity > 0) && (newQuantity < 1000)) {
          matchingItem.quantity = newQuantity;
        }
        else{
