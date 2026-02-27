@@ -1,4 +1,4 @@
-import {cart, removeFromCart, updateQuantity} from '../data/cart.js';
+import {cart, removeFromCart, updateQuantity, updateDeliveryOption} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; 
@@ -93,7 +93,7 @@ cart.forEach((cartItem) => {
 
               const isChecked = deliveryOptions.id === cartItem.deliveryOptionsId;
 
-                        html += `<div class="delivery-option">
+      html += `<div class="delivery-option js-delivery-option" data-product-id="${matchingProduct.id}" data-delivery-options-id="${deliveryOptions.id}">
                   <input type="radio"
                   ${isChecked ? 'checked' : ''}
                     class="delivery-option-input"
@@ -201,3 +201,15 @@ function handleCostKeyDown(event) {
 
 
      updateCartQuantity();
+
+
+
+
+     document.querySelectorAll('.js-delivery-option').forEach((element) => {
+         element.addEventListener('click', () => {
+
+          const {productId, deliveryOptionsId} = element.dataset;
+          updateDeliveryOption(productId, deliveryOptionsId)
+
+         });
+     });

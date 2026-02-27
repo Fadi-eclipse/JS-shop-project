@@ -21,8 +21,6 @@
 
 
 
-
-
  export function addToCart(productId){
        let matchingItem;      
 
@@ -101,6 +99,22 @@ export function updateQuantity(productId, newQuantity) {
        return matchingItem.quantity;
 
   
+}
+
+
+
+ export function updateDeliveryOption(productId, deliveryOptionsId) {
+    let matchingItem;      
+
+      cart.forEach((cartItem) => {
+      if (productId === cartItem.productId) {
+        matchingItem = cartItem;
+      }
+
+      });
+      matchingItem.deliveryOptionsId = deliveryOptionsId
+
+         saveToStore();
 }
 
 

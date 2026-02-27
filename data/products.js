@@ -576,5 +576,14 @@ export const products = [
     count: 6
   },
   priceCents: 100000
+} , {
+    id: "bc2847e9-5323-403f-b7cf-hhjbjij",
+  image:'images/products/kawai.jpg',
+  name: 'kawai slave',
+  rating: {
+    stars: 5.0,
+    count: 67
+  },
+  priceCents: 100000444
 }
 ];

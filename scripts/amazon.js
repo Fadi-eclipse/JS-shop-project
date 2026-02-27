@@ -79,7 +79,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
    
 
         
-     clearTimeout(timeoutid);
+    
 
      addToCart(productId);
 
@@ -96,7 +96,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
 
 
    });
-
+      clearTimeout(timeoutid);
 });
 
   updateCartQuantity();
