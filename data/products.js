@@ -597,6 +597,6 @@ export const products = [
     stars: 5.0,
     count: 67
   },
-  priceCents: 100000444
+  priceCents: 200050
 }
 ];
