@@ -1,44 +1,33 @@
 import { cart } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
-import { formatCurrency } from "../utils/money.js"
+import { formatCurrency } from "../utils/money.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
-
 
 let paymentHTML;
 
 export function renderPaymentSummary() {
-
   let productPriceCents = 0;
   let shippingPriceCents = 0;
   let quantities = 0;
 
- 
-
-
-
-
-cart.forEach((cartItem) => {
-   
+  cart.forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
     productPriceCents += product.priceCents * cartItem.quantity;
 
     quantities += cartItem.quantity;
 
-    const selectedDeliveryOption = getDeliveryOption(cartItem.deliveryOptionsId);
+    const selectedDeliveryOption = getDeliveryOption(
+      cartItem.deliveryOptionsId,
+    );
 
     shippingPriceCents += selectedDeliveryOption.priceCents;
-  
-});
+  });
 
-const totalBeforeTax = productPriceCents + shippingPriceCents;
-const tax = totalBeforeTax * 0.1;
-const total = totalBeforeTax + tax;
+  const totalBeforeTax = productPriceCents + shippingPriceCents;
+  const tax = totalBeforeTax * 0.1;
+  const total = totalBeforeTax + tax;
 
-
-
-
-paymentHTML =       
-            `
+  paymentHTML = `
           <div class="payment-summary-title">
             Order Summary
           </div>
@@ -73,6 +62,5 @@ paymentHTML =
           </button>
         `;
 
-        document.querySelector('.js-payment-summary').innerHTML = paymentHTML;
-
+  document.querySelector(".js-payment-summary").innerHTML = paymentHTML;
 }

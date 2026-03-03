@@ -1,20 +1,12 @@
-import {cart, addToCart, updateCartQuantity} from '../data/cart.js';
-import {products} from '../data/products.js';
-import {formatCurrency} from './utils/money.js';
+import { cart, addToCart, updateCartQuantity } from "../data/cart.js";
+import { products } from "../data/products.js";
+import { formatCurrency } from "./utils/money.js";
 
-
-
-let productsHTML = '';
-let timeoutid ;
-
-
+let productsHTML = "";
+let timeoutid;
 
 products.forEach((product) => {
-
-
-
-
-   productsHTML += `
+  productsHTML += `
         <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -65,45 +57,27 @@ products.forEach((product) => {
         </div>`;
 });
 
+document.querySelector(".js-products-grid").innerHTML = productsHTML;
 
+document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+  button.addEventListener("click", () => {
+    const { productId } = button.dataset;
 
+    addToCart(productId);
 
+    updateCartQuantity();
 
+    document
+      .querySelector(`.js-added-${productId}`)
+      .classList.add("opacity-added");
 
-
-document.querySelector('.js-products-grid').innerHTML = productsHTML;
-
-
-
-
-
-
-document.querySelectorAll('.js-add-to-cart').forEach((button) => {
-  button.addEventListener('click', () => {
-     const { productId } = button.dataset;
-     
-
-     addToCart(productId);
-
-     updateCartQuantity();
-
-
-
-    document.querySelector(`.js-added-${productId}`).classList.add('opacity-added');
-
-           
-    timeoutid = setTimeout(() =>{
-      document.querySelector(`.js-added-${productId}`).classList.remove('opacity-added');
+    timeoutid = setTimeout(() => {
+      document
+        .querySelector(`.js-added-${productId}`)
+        .classList.remove("opacity-added");
     }, 2000);
-
-
-   });
-      clearTimeout(timeoutid);
+  });
+  clearTimeout(timeoutid);
 });
 
-  updateCartQuantity();
-
-
-
-
-
+updateCartQuantity();
