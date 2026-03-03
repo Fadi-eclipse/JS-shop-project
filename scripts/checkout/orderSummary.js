@@ -29,7 +29,9 @@ export function renderOrderSummary() {
 
     let dateString = calculateDeliveryDate(selectedDeliveryOption);
 
-    cartSummaryHTML += `<div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
+    cartSummaryHTML += `<div class="cart-item-container 
+    js-cart-item-container
+    js-cart-item-container-${matchingProduct.id}">
                 <div class="delivery-date">
                   Delivery date: ${dateString}
                 </div>
@@ -45,17 +47,17 @@ export function renderOrderSummary() {
                     <div class="product-price">
                       $${formatCurrency(matchingProduct.priceCents)}
                     </div>
-                    <div class="product-quantity">
+                    <div class="product-quantity js-product-quantity-${matchingProduct.id}">
                       <span class="js-ql">
                         Quantity: <span class="quantity-label">${cartItem.quantity}</span>
                       </span>
-                      <span class="update-quantity-link link-primary js-update-link"  data-product-id="${matchingProduct.id}">
+                      <span class="update-quantity-link link-primary js-update-link "  data-product-id="${matchingProduct.id}">
                         Update
                       </span>
                       <input class="quantity-input">
                       <span class="save-quantity-link link-primary"  data-product-id="${matchingProduct.id}">Save</span>
 
-                      <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
+                      <span class="delete-quantity-link link-primary js-delete-link js-delete-link-${matchingProduct.id}" data-product-id="${matchingProduct.id}">
                         Delete
                       </span>
                     </div>
@@ -108,6 +110,7 @@ export function renderOrderSummary() {
 
       removeFromCart(productId);
       renderOrderSummary();
+      renderCheckoutHeader();
     });
   });
 
@@ -163,8 +166,6 @@ export function renderOrderSummary() {
       renderOrderSummary();
     }
   }
-
-  renderCheckoutHeader();
 
   document.querySelectorAll(".js-delivery-option").forEach((element) => {
     element.addEventListener("click", () => {

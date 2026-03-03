@@ -8,12 +8,12 @@ export function loadFromStorage() {
   if (!cart) {
     cart = [
       {
-        productId: "bc2847e9-5323-403f-b7cf-57fde044a999",
+        productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
         quantity: 2,
         deliveryOptionsId: "1",
       },
       {
-        productId: "bc2847e9-5323-403f-b7cf-57fde044a955",
+        productId: "54e0eccd-8f36-462b-b68a-8182611d9add",
         quantity: 3,
         deliveryOptionsId: "2",
       },

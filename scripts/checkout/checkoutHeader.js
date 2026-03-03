@@ -8,8 +8,6 @@ export function renderCheckoutHeader() {
     cartQuantity += cartItem.quantity;
   });
 
-  document.querySelector(".js-checkout").innerHTML =
-    `Checkout (<a class="return-to-home-link"
-                href="amazon.html">${cartQuantity} items</a>)`;
+  document.querySelector(".return-to-home-link").innerHTML = cartQuantity;
   renderPaymentSummary();
 }
