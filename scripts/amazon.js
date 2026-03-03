@@ -10,6 +10,10 @@ let timeoutid ;
 
 
 products.forEach((product) => {
+
+
+
+
    productsHTML += `
         <div class="product-container">
           <div class="product-image-container">
@@ -34,8 +38,8 @@ products.forEach((product) => {
           </div>
 
           <div class="product-quantity-container">
-            <select class="js-quantity-selector-${product.id}">
-              <option selected value="1">1</option>
+            <select value="1" class="js-quantity-selector-${product.id}">
+              <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
               <option value="4">4</option>
@@ -73,13 +77,11 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 
 
+
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
      const { productId } = button.dataset;
-   
-
-        
-    
+     
 
      addToCart(productId);
 
@@ -100,6 +102,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
 });
 
   updateCartQuantity();
+
 
 
 

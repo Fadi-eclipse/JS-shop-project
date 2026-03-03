@@ -31,11 +31,15 @@
 
        });
 
+    //  const value = document.querySelector(`.js-quantity-selector-${productId}`);
+     // Number(value.value)
 
        if (matchingItem) {
-        matchingItem.quantity += Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
+
+        matchingItem.quantity += 1;
        } else {
-        let quantity =   Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
+        
+        let quantity = 1;
         cart.push({
         productId,
         quantity,
@@ -54,7 +58,7 @@ export function removeFromCart(productId) {
             if (cartItem.productId !== productId) {
               newCart.push(cartItem);
             }
-  })
+  });
   cart = newCart;
 
 
@@ -62,6 +66,8 @@ export function removeFromCart(productId) {
   saveToStore();
 
 }
+
+
 
 export function updateCartQuantity(){
     let cartQuantity = 0;
