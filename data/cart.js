@@ -1,18 +1,24 @@
-export let cart = JSON.parse(localStorage.getItem("cart"));
+export let cart;
 
-if (!cart) {
-  cart = [
-    {
-      productId: "bc2847e9-5323-403f-b7cf-57fde044a999",
-      quantity: 2,
-      deliveryOptionsId: "1",
-    },
-    {
-      productId: "bc2847e9-5323-403f-b7cf-57fde044a955",
-      quantity: 3,
-      deliveryOptionsId: "2",
-    },
-  ];
+loadFromStorage();
+
+export function loadFromStorage() {
+  cart = JSON.parse(localStorage.getItem("cart"));
+
+  if (!cart) {
+    cart = [
+      {
+        productId: "bc2847e9-5323-403f-b7cf-57fde044a999",
+        quantity: 2,
+        deliveryOptionsId: "1",
+      },
+      {
+        productId: "bc2847e9-5323-403f-b7cf-57fde044a955",
+        quantity: 3,
+        deliveryOptionsId: "2",
+      },
+    ];
+  }
 }
 
 function saveToStore() {
