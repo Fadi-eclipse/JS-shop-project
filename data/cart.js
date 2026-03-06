@@ -100,9 +100,10 @@ export function updateDeliveryOption(productId, deliveryOptionsId) {
   cart.forEach((cartItem) => {
     if (productId === cartItem.productId) {
       matchingItem = cartItem;
+      matchingItem.deliveryOptionsId = deliveryOptionsId;
+      saveToStore();
+    } else {
+      return;
     }
   });
-  matchingItem.deliveryOptionsId = deliveryOptionsId;
-
-  saveToStore();
 }

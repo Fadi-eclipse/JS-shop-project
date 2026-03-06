@@ -12,4 +12,10 @@ describe("test suite: formatCurrency", () => {
   it("it rounds to the nearest number", () => {
     expect(formatCurrency(2000.5)).toEqual("20.01");
   });
+  it("doesnt accept negatives", () => {
+    expect(formatCurrency(-2000)).toEqual("invalid");
+  });
+  it("it rounds down to the nearest number", () => {
+    expect(formatCurrency(2000.4)).toEqual("20.00");
+  });
 });

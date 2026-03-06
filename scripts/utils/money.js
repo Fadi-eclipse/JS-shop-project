@@ -1,5 +1,9 @@
 export function formatCurrency(priceCents) {
-  return (Math.round(priceCents) / 100).toFixed(2);
+  if (priceCents >= 0) {
+    return (Math.round(priceCents) / 100).toFixed(2);
+  } else {
+    return "invalid";
+  }
 }
 
 export default formatCurrency;
