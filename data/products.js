@@ -450,4 +450,14 @@ export const products = [
     },
     priceCents: 200050,
   },
+  {
+    id: "bc2847e9-5323-403f-b7cf-hhjbjijojihuhuhb",
+    image: "images/products/black-katana.jpg",
+    name: "Black Katana",
+    rating: {
+      stars: 5.0,
+      count: 1,
+    },
+    priceCents: 100000,
+  },
 ];
