@@ -1,10 +1,4 @@
-import {
-  addToCart,
-  cart,
-  loadFromStorage,
-  removeFromCart,
-  updateDeliveryOption,
-} from "../../data/cart.js";
+import { cart } from "../../data/cart-class.js";
 
 describe("test suite: addToCart", () => {
   beforeEach(() => {
@@ -16,17 +10,19 @@ describe("test suite: addToCart", () => {
       return JSON.stringify([]);
     });
 
-    loadFromStorage();
+    cart.loadFromStorage();
 
-    addToCart("bc2847e9-5323-403f-b7cf-57fde044a999");
-    expect(cart.length).toEqual(1);
+    cart.addToCart("bc2847e9-5323-403f-b7cf-57fde044a999");
+    expect(cart.cartItems.length).toEqual(1);
     expect(localStorage.setItem).toHaveBeenCalledTimes(1);
-    expect(cart[0].productId).toEqual("bc2847e9-5323-403f-b7cf-57fde044a999");
-    expect(cart[0].quantity).toEqual(1);
+    expect(cart.cartItems[0].productId).toEqual(
+      "bc2847e9-5323-403f-b7cf-57fde044a999",
+    );
+    expect(cart.cartItems[0].quantity).toEqual(1);
 
     expect(localStorage.setItem).toHaveBeenCalledWith(
-      "cart",
-      JSON.stringify(cart),
+      "cart-oop",
+      JSON.stringify(cart.cartItems),
     );
   });
 
@@ -41,20 +37,22 @@ describe("test suite: addToCart", () => {
       ]);
     });
 
-    loadFromStorage();
+    cart.loadFromStorage();
 
-    addToCart("54e0eccd-8f36-462b-b68a-8182611d9add");
-    expect(cart.length).toEqual(1);
+    cart.addToCart("54e0eccd-8f36-462b-b68a-8182611d9add");
+    expect(cart.cartItems.length).toEqual(1);
 
     expect(localStorage.setItem).toHaveBeenCalledTimes(1);
 
-    expect(cart[0].productId).toEqual("54e0eccd-8f36-462b-b68a-8182611d9add");
+    expect(cart.cartItems[0].productId).toEqual(
+      "54e0eccd-8f36-462b-b68a-8182611d9add",
+    );
 
-    expect(cart[0].quantity).toEqual(2);
+    expect(cart.cartItems[0].quantity).toEqual(2);
 
     expect(localStorage.setItem).toHaveBeenCalledWith(
-      "cart",
-      JSON.stringify(cart),
+      "cart-oop",
+      JSON.stringify(cart.cartItems),
     );
   });
 });
@@ -75,15 +73,15 @@ describe("test suite: removeFromCart", () => {
       ]);
     });
 
-    loadFromStorage();
+    cart.loadFromStorage();
 
-    removeFromCart("54e0eccd-8f36-462b-b68a-8182611d9add");
+    cart.removeFromCart("54e0eccd-8f36-462b-b68a-8182611d9add");
 
-    expect(cart.length).toEqual(0);
+    expect(cart.cartItems.length).toEqual(0);
 
     expect(localStorage.setItem).toHaveBeenCalledWith(
-      "cart",
-      JSON.stringify(cart),
+      "cart-oop",
+      JSON.stringify(cart.cartItems),
     );
   });
 
@@ -98,15 +96,15 @@ describe("test suite: removeFromCart", () => {
       ]);
     });
 
-    loadFromStorage();
+    cart.loadFromStorage();
 
-    removeFromCart("bc2847e9-5323-403f-b7thjhtregwefa");
+    cart.removeFromCart("bc2847e9-5323-403f-b7thjhtregwefa");
 
-    expect(cart.length).toEqual(1);
+    expect(cart.cartItems.length).toEqual(1);
 
     expect(localStorage.setItem).toHaveBeenCalledWith(
-      "cart",
-      JSON.stringify(cart),
+      "cart-oop",
+      JSON.stringify(cart.cartItems),
     );
   });
 });
@@ -125,27 +123,27 @@ describe("test suite: updateDeliveryOption", () => {
       ]);
     });
 
-    loadFromStorage();
+    cart.loadFromStorage();
   });
 
   it("updates the delivery option for a product in the cart", () => {
-    updateDeliveryOption("54e0eccd-8f36-462b-b68a-8182611d9grfvcrfs", "2");
+    cart.updateDeliveryOption("54e0eccd-8f36-462b-b68a-8182611d9grfvcrfs", "2");
 
-    expect(cart.length).toEqual(1);
+    expect(cart.cartItems.length).toEqual(1);
 
     expect(localStorage.setItem).not.toHaveBeenCalledWith(
-      "cart",
-      JSON.stringify(cart),
+      "cart-oop",
+      JSON.stringify(cart.cartItems),
     );
   });
   it("updates the delivery option for a product NOT in the cart", () => {
-    updateDeliveryOption("54e0eccd-8f36-462b-b68a-8182611d9add", "2");
+    cart.updateDeliveryOption("54e0eccd-8f36-462b-b68a-8182611d9add", "2");
 
-    expect(cart.length).toEqual(1);
+    expect(cart.cartItems.length).toEqual(1);
 
     expect(localStorage.setItem).toHaveBeenCalledWith(
-      "cart",
-      JSON.stringify(cart),
+      "cart-oop",
+      JSON.stringify(cart.cartItems),
     );
   });
 });

@@ -5,10 +5,10 @@ class Cart {
   constructor(localStorageKey) {
     this.#localStorageKey = localStorageKey;
 
-    this.#loadFromStorage();
+    this.loadFromStorage();
   }
 
-  #loadFromStorage() {
+  loadFromStorage() {
     this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
     if (!this.cartItems) {
@@ -83,7 +83,7 @@ class Cart {
   updateQuantity(productId, newQuantity) {
     let matchingItem;
 
-    cart.forEach((cartItem) => {
+    this.cartItems.forEach((cartItem) => {
       if (productId === cartItem.productId) {
         matchingItem = cartItem;
       }
@@ -96,7 +96,7 @@ class Cart {
         alert("Invalid amount");
       }
     }
-    saveToStore();
+    this.saveToStore();
     return matchingItem.quantity;
   }
 
@@ -115,10 +115,16 @@ class Cart {
   }
 }
 
-const cart = new Cart("cart-oop");
+export const cart = new Cart("cart-oop");
 const businessCart = new Cart("cart-business");
 
-console.log(cart);
-console.log(businessCart);
+export function loadCart(fun) {
+  const xhr = new XMLHttpRequest();
 
-console.log(businessCart instanceof Cart);
+  xhr.addEventListener("load", () => {
+    console.log("load cart");
+    fun();
+  });
+  xhr.open("GET", "https://supersimplebackend.dev/cart");
+  xhr.send();
+}
