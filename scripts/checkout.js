@@ -6,6 +6,25 @@ import { loadCart } from "../data/cart-class.js";
 //import "../data/backend-pratice.js";
 //import "../data/cart-class.js";
 
+// loads page using async await
+async function loadPage() {
+  await loadProductsFetch();
+
+  await new Promise((resolve) => {
+    loadCart(() => {
+      resolve();
+    });
+  });
+
+  renderOrderSummary();
+  renderPaymentSummary();
+  renderCheckoutHeader();
+}
+
+loadPage();
+
+// loads page using fetch function and promises
+/*
 Promise.all([
   loadProductsFetch(),
   new Promise((resolve) => {
@@ -19,6 +38,8 @@ Promise.all([
   renderPaymentSummary();
   renderCheckoutHeader();
 });
+
+*/
 
 //Promise example: waiting foreach promise one by one
 /*

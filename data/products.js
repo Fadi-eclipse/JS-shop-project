@@ -126,10 +126,6 @@ export function loadProductsFetch() {
   return promise;
 }
 
-loadProductsFetch().then(() => {
-  console.log("next step");
-});
-
 //make a request to backened using XMLHttpRequest
 /*
 export function loadProducts(fun) {
