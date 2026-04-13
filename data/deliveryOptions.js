@@ -31,7 +31,6 @@ export function getDeliveryOption(deliveryOptionsId) {
 }
 
 export function calculateDeliveryDate(selectedDeliveryOption) {
-
   const today = dayjs();
   let count = 0;
   let days = today;
@@ -46,5 +45,5 @@ export function calculateDeliveryDate(selectedDeliveryOption) {
       count++;
     }
   }
-  return days.format("dddd, MMMM D");
+  return days.format("dddd, MMMM D, YYYY");
 }

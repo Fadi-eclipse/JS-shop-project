@@ -1,14 +1,36 @@
 import { cart } from "../data/cart-class.js";
 import { loadProducts, products } from "../data/products.js";
-import { formatCurrency } from "./utils/money.js";
 
 loadProducts(renderProductsGrid);
+
+document.querySelector(".js-search-button").addEventListener("click", () => {
+  const search = document.querySelector(".js-search-bar").value;
+  window.location.href = `amazon.html?search=${search}`;
+});
+
+document
+  .querySelector(".js-search-bar")
+  .addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      const search = document.querySelector(".js-search-bar").value;
+      window.location.href = `amazon.html?search=${search}`;
+    }
+  });
+
+const url = new URL(window.location.href);
+const searching = url.searchParams.get("search") || "";
 
 function renderProductsGrid() {
   let productsHTML = "";
   let timeoutid;
 
-  products.forEach((product) => {
+  const productsToShow = searching
+    ? products.filter((product) =>
+        product.name.toLowerCase().includes(searching.toLowerCase()),
+      )
+    : products;
+
+  productsToShow.forEach((product) => {
     productsHTML += `
         <div class="product-container">
           <div class="product-image-container">

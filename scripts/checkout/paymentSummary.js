@@ -1,15 +1,18 @@
 import { cart } from "../../data/cart-class.js";
 import { getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
-import { getDeliveryOption } from "../../data/deliveryOptions.js";
-import { addOrder } from "../../data/orders.js";
+import {
+  getDeliveryOption,
+  calculateDeliveryDate,
+} from "../../data/deliveryOptions.js";
+import { addDate, addOrder, ordersDeliveryDate } from "../../data/orders.js";
 let paymentHTML;
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
   let shippingPriceCents = 0;
   let quantities = 0;
-
+  let dd = [];
   cart.cartItems.forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
 
@@ -69,6 +72,14 @@ export function renderPaymentSummary() {
     .querySelector(".js-place-order")
     .addEventListener("click", async () => {
       try {
+        for (const cartItem of cart.cartItems) {
+          const selectedDeliveryOption = getDeliveryOption(
+            cartItem.deliveryOptionsId,
+          );
+          const dateString = calculateDeliveryDate(selectedDeliveryOption);
+          dd.push(dateString);
+        }
+        await addDate(dd);
         const response = await fetch("https://supersimplebackend.dev/orders", {
           method: "POST",
           headers: {
@@ -80,10 +91,10 @@ export function renderPaymentSummary() {
         });
         const order = await response.json();
         addOrder(order);
+
+        window.location.href = "orders.html";
       } catch (error) {
         console.log("unexpected error. Please try again later");
       }
-
-      window.location.href = "orders.html";
     });
 }
