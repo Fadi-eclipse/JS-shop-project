@@ -62,7 +62,7 @@ async function renderOrders() {
               </div>
 
               <div class="product-actions">
-                <a href="tracking.html?orderId=${order.id}&productId=${productId}&deliveryDate=${ordersDeliveryDate[i]}&quantity=${product.quantity}&orderDate=${order.orderTime}">
+                <a href="tracking.html?orderId=${order.id}&productId=${productId}&deliveryDate=${ordersDeliveryDate[j][i]}&quantity=${product.quantity}&orderDate=${order.orderTime}">
                   <button class="track-package-button button-secondary">
                     Track package
                   </button>

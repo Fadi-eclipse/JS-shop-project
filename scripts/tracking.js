@@ -10,6 +10,7 @@ const dd = url.searchParams.get("deliveryDate");
 const quantity = url.searchParams.get("quantity");
 const OD = url.searchParams.get("orderDate");
 
+
 async function rendertracking() {
   await loadProductsFetch();
 
